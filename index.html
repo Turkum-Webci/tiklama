@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tıklama Similatörü</title>
+    <style>
+        @keyframes a1{
+0%{
+    background-color: rgb(225, 233, 243);
+}
+50%{
+    background-color: rgb(152, 157, 163);
+}
+100%{
+    background-color: aliceblue;
+}
+        }
+        #kont1{
+width: 100%;
+height: 50px;
+background-color: rgb(0, 0, 0);
+        }
+        #p{
+            font-size: 40px;
+            font-style: italic;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 900;
+            color: rgb(255, 251, 0);
+            display: inline;
+            margin-right: 100px;
+            text-shadow: 0 0 10px;
+        }
+        #m{
+            font-size: 40px;
+            font-style: italic;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: 900;
+            display: inline;
+            color: rgb(0, 136, 255);
+            text-shadow: 0 0 10px;
+        }
+        #m:hover{
+            color: rgb(61, 164, 255);
+            text-shadow: 0 0 12px rgb(61, 164, 255);
+            transition: 1s;
+        }
+        #p:hover{
+            color: rgb(255, 255, 82);
+            text-shadow: 0 0 12px rgb(255, 255, 82);
+            transition: 1s;
+        }
+        #kont2{
+            margin-top: 20px;
+width: 300px;
+height: 150px;
+background-color: rgb(116, 116, 116);
+        }
+        #bs{
+            width: 280px;
+            height: 135px;
+            margin-top: 8px;
+            font-size: 100px;
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: 900;
+            background-color: aliceblue;
+            border-radius: 8px;
+            border: 0;
+            box-shadow: 0 0 10px aliceblue;
+            cursor: pointer;
+        }
+        #bs:hover{
+            width: 282px;
+            height: 137px;
+            margin-top: 7px;
+            font-size: 102px;
+            background-color: rgb(225, 233, 243);
+            box-shadow: 0 0 12px rgb(225, 233, 243);
+            transition: 0.3s;
+        }
+        #bs:active{
+            animation: a1 0.2s ease;
+        }
+        #flex1{
+            display: flex;
+        }
+        #kont3{
+            margin-top: 20px;
+            margin-right: 50%;
+width: 250px;
+height: 100vh;
+background-color: rgb(116, 116, 116);
+        }
+        #kont4{
+            margin-top: 20px;
+width: 250px;
+height: 100vh;
+background-color: rgb(116, 116, 116);
+        }
+        .btn1{
+            width: 200px;
+            min-height: 125px;
+            display: block;
+            margin-left: 12px;
+            margin-top: 50px;
+            font-size: 27.5px;
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-weight: 900;
+            background-color: aliceblue;
+            border-radius: 8px;
+            border: 0;
+            box-shadow: 0 0 10px aliceblue;
+            cursor: pointer;
+        }
+        .btn1:hover{
+            width: 202px;
+            height: 46px;
+            margin-top: 55px;
+            margin-bottom: 55px;
+            font-size: 28px;
+            background-color: rgb(225, 233, 243);
+            box-shadow: 0 0 12px rgb(225, 233, 243);
+            transition: 0.2s;
+        }
+        .btn1:active{
+            animation: a1 0.2s ease;
+        }
+        body{
+            background-color: rgb(165, 165, 165);
+        }
+    </style>
+</head>
+<body>
+    <div id="kont1">
+        <center>
+    <p id="p">Puan: 0</p>
+    <p id="m">Mücevher: 0</p>
+    </center>
+    </div>
+    <center>
+    <div id="kont2">
+    <button onclick="B()" id="bs">Bas!</button>
+    </div>
+    </center>
+    <div id="flex1">
+    <div id="kont3">
+        <button onclick="AL1()" class="btn1">2x Puan Arttırıcı al! (100p)</button>
+        <button onclick="AL2()" class="btn1">4x Puan Arttırıcı al! (1000p)</button>
+        <button onclick="AL7()" class="btn1">+1 Puan artışı (500p)</button>
+    </div>
+    <div id="kont4">
+    <button onclick="AL3()" class="btn1">Her Saniye puan arttırıcı al! (2500p)</button>
+    <button onclick="AL4()" class="btn1">Her 300 milisaniye puan arttırıcı al! (10000p)</button>
+    <button onclick="AL5()" class="btn1">Her 10 milisaniye puan arttırıcı al! (50000p)</button>
+    <button onclick="AL6()" class="btn1">Tekrar başlat (500000p, +1 mücevher.)</button>
+    </div>
+    </div>
+    <script>
+        var p = 0;
+        var m = 0;
+        var vrm1 = "yk";
+        var vrm2 = "yk";
+        var vrm3 = "yk";
+        var vrm4 = "yk";
+        var vrm5 = "yk";
+        var gldm1 = "yk";
+        var pa = 1;
+        var pe = document.getElementById("p");
+        var me = document.getElementById("m");
+        function B(){
+            p += pa;
+            pe.innerHTML = "Puan: " + p;
+        }
+        function AL1(){
+            if(vrm4 == "yk" && p >= 100){
+                vrm4 = "evt";
+                pa = pa * 2;
+                p -= 100;
+                pe.textContent = "Puan: " + p;
+            }
+        }
+        function AL2(){
+            if(vrm5 == "yk" && p >= 1000){
+                vrm5 = "evt";
+                pa = pa * 4;
+                p -= 1000;
+                pe.textContent = "Puan: " + p;
+            }
+        }
+        function AL3(){
+            if(vrm1 == "yk" && p >= 2500){
+                vrm1 = "evt";
+                p -= 2500;
+                pe.textContent = "Puan: " + p;
+            }
+        }
+        function AL4(){
+            if(vrm2 == "yk" && p >= 10000){
+                vrm2 = "evt";
+                p -= 10000;
+                pe.textContent = "Puan: " + p;
+            }
+        }
+        function AL5(){
+            if(vrm3 == "yk" && p >= 50000){
+                vrm3 = "evt";
+                p -= 50000;
+                pe.textContent = "Puan: " + p;
+            }
+        }
+        function AL6(){
+            if(p >= 500000){
+                pa = 1;
+                p = 0;
+                m += 1;
+                me.innerHTML = "Mücevher: " + m; 
+                vrm1 = "yk";
+                vrm2 = "yk";
+                vrm3 = "yk";
+                pe.textContent = "Puan: " + p;
+            }
+        }
+        function AL7(){
+            if(p >= 500){
+                pa += 1;
+                p -= 500;
+                pe.textContent = "Puan: " + p;
+            }
+        }
+        setInterval(function(){
+if(vrm1 == "evt"){
+    p += pa;
+    pe.textContent = "Puan: " + p;
+}
+        }, 1000);
+        setInterval(function(){
+if(vrm2 == "evt"){
+    p += pa;
+    pe.textContent = "Puan: " + p;
+}
+        }, 300);
+        setInterval(function(){
+if(vrm3 == "evt" && gldm1 == "yk"){
+    gldm1 = "evt";
+    alert("Sınıf Başkanı Olma Similatördede çalışan paket kodu: guzelcss10ms");
+    p += pa;
+    pe.textContent = "Puan: " + p;
+}
+else if(vrm3 == "evt" && gldm1 == "evt"){
+    p += pa;
+    pe.textContent = "Puan: " + p;
+}
+        }, 10);
+    </script>
+</body>
+</html>
